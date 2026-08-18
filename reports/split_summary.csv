@@ -1,0 +1,4 @@
+split,total,percentage,airplane,automobile,bird,cat,deer,dog,frog,horse,ship,truck
+train,40000,80.0,4000,4000,4000,4000,4000,4000,4000,4000,4000,4000
+validation,5000,10.0,500,500,500,500,500,500,500,500,500,500
+test,5000,10.0,500,500,500,500,500,500,500,500,500,500
