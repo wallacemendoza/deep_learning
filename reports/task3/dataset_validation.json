@@ -1,0 +1,65 @@
+{
+  "archive": "prepared\\cifar10_prepared.zip",
+  "manifest": "prepared\\prepared_dataset_manifest.csv",
+  "sha256": "d83c55d9c8d84b96ebc02792797dbf5277664b7306086f0348c2990a26736539",
+  "checksum_matches": true,
+  "zip_integrity": true,
+  "total_images": 50000,
+  "png_count": 50000,
+  "split_counts": {
+    "test": 5000,
+    "train": 40000,
+    "validation": 5000
+  },
+  "per_class_counts": {
+    "train": {
+      "airplane": 4000,
+      "automobile": 4000,
+      "bird": 4000,
+      "cat": 4000,
+      "deer": 4000,
+      "dog": 4000,
+      "frog": 4000,
+      "horse": 4000,
+      "ship": 4000,
+      "truck": 4000
+    },
+    "validation": {
+      "airplane": 500,
+      "automobile": 500,
+      "bird": 500,
+      "cat": 500,
+      "deer": 500,
+      "dog": 500,
+      "frog": 500,
+      "horse": 500,
+      "ship": 500,
+      "truck": 500
+    },
+    "test": {
+      "airplane": 500,
+      "automobile": 500,
+      "bird": 500,
+      "cat": 500,
+      "deer": 500,
+      "dog": 500,
+      "frog": 500,
+      "horse": 500,
+      "ship": 500,
+      "truck": 500
+    }
+  },
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "obvious_train_nontrain_id_overlap": 0
+}

@@ -12,3 +12,7 @@ tmp/
 extracted/
 data/raw/*.zip
 data/raw/*.tar
+data/task3_extracted/
+keras_tuner/
+reports/task3/resnet50_random_search/
+*.tfevents.*

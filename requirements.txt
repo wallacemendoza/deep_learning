@@ -4,3 +4,9 @@ Pillow
 scikit-learn
 tensorflow
 py7zr
+matplotlib
+keras-tuner
+tensorboard
+jupyter
+ipykernel
+nbconvert

@@ -91,3 +91,40 @@ as permanent image copies.
 CIFAR-10-C is preserved separately as an intentional corruption robustness
 benchmark. It is not part of normal supervised training preparation and is not
 cleaned or modified by the Task 2 pipeline.
+
+## Task 3: Deep Learning Model
+
+Task 3 consumes the immutable `prepared/cifar10_prepared.zip` artifact created
+in Task 2. The implementation uses the exact 40,000/5,000/5,000 labeled
+train/validation/test splits, ten CIFAR-10 classes, and seed 42. It dynamically
+resizes 32 x 32 RGB images to 224 x 224 and applies the official ResNet50
+preprocessing function. Training-only augmentation uses horizontal flipping,
+rotation, translation, zoom, and contrast changes; validation and test data are
+never augmented.
+
+The model is an ImageNet-pretrained ResNet50 with a frozen convolutional
+backbone, global average pooling, a compact dense/dropout classification head,
+and a ten-unit softmax output. Reusable implementation functions are in
+`src/task3_model.py`; the end-to-end notebook is
+`notebooks/D802_Task3_Deep_Learning_Model.ipynb`.
+
+From the repository root, install the declared environment and launch Jupyter:
+
+```powershell
+..\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+jupyter notebook
+```
+
+Run the notebook from its first cell through its last cell. It validates the
+prepared ZIP before extraction, writes temporary extracted images under the
+ignored `data/task3_extracted/` directory, trains a baseline, performs a small
+KerasTuner random search, trains the selected model on the full training split,
+and evaluates only after model selection on the untouched test split.
+
+Task 3 outputs are written to `reports/task3/`, including dataset validation,
+model summary, histories, plots, tuning results, metrics, classification
+reports, confusion matrices, and model comparison. Best models are saved under
+`models/` as `.keras` files. ResNet50 is computationally expensive; CPU runs
+may take substantially longer than GPU runs. The notebook records Python,
+TensorFlow, Keras, NumPy, scikit-learn, and accelerator information.
