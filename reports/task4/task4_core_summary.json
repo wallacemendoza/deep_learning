@@ -1,0 +1,67 @@
+{
+  "final_epoch": {
+    "epoch": 10,
+    "accuracy": 0.9396499991416932,
+    "loss": 0.171496108174324,
+    "val_accuracy": 0.9236000180244446,
+    "val_loss": 0.2383909970521927,
+    "learning_rate": 1.2000000424450263e-05
+  },
+  "top_misclassifications": [
+    {
+      "actual_class": "cat",
+      "predicted_class": "dog",
+      "error_count": 37
+    },
+    {
+      "actual_class": "dog",
+      "predicted_class": "cat",
+      "error_count": 24
+    },
+    {
+      "actual_class": "automobile",
+      "predicted_class": "truck",
+      "error_count": 21
+    },
+    {
+      "actual_class": "bird",
+      "predicted_class": "deer",
+      "error_count": 16
+    },
+    {
+      "actual_class": "truck",
+      "predicted_class": "automobile",
+      "error_count": 15
+    },
+    {
+      "actual_class": "airplane",
+      "predicted_class": "ship",
+      "error_count": 14
+    },
+    {
+      "actual_class": "ship",
+      "predicted_class": "airplane",
+      "error_count": 14
+    },
+    {
+      "actual_class": "horse",
+      "predicted_class": "deer",
+      "error_count": 13
+    },
+    {
+      "actual_class": "bird",
+      "predicted_class": "airplane",
+      "error_count": 12
+    },
+    {
+      "actual_class": "bird",
+      "predicted_class": "frog",
+      "error_count": 12
+    }
+  ],
+  "expected_clean_metrics": {
+    "test_accuracy": 0.9256,
+    "test_loss": 0.2282651662826538,
+    "macro_f1": 0.925473968946578
+  }
+}
