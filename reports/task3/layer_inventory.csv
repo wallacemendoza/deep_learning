@@ -1,0 +1,11 @@
+layer_type,count,purpose
+Activation,49,Applies nonlinear transformations in the backbone.
+Add,16,Combines residual and shortcut paths.
+BatchNormalization,53,Stabilizes activation distributions during training.
+Conv2D,53,Learns local visual filters and progressively richer features.
+Dense,2,Maps extracted features to task-specific class decisions.
+Dropout,1,Regularizes the classification head by suppressing activations during training.
+GlobalAveragePooling2D,1,Converts the final feature map into one value per channel.
+InputLayer,2,Receives 224 x 224 x 3 RGB tensors.
+MaxPooling2D,1,Reduces spatial resolution while retaining salient responses.
+ZeroPadding2D,2,Preserves border context before convolution.
