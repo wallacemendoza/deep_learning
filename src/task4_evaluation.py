@@ -363,6 +363,62 @@ def _predict_classes(
     return np.concatenate(predictions)
 
 
+def _balanced_sample_indices(
+    labels: np.ndarray,
+    n_samples: int,
+    seed: int = 42,
+) -> np.ndarray:
+    """
+    Select a deterministic class-balanced subset of CIFAR-10 labels.
+
+    When n_samples is divisible by 10, the same number of examples is
+    selected from each CIFAR-10 class.
+    """
+    labels = np.asarray(labels)
+
+    if n_samples >= len(labels):
+        return np.arange(len(labels))
+
+    classes = np.unique(labels)
+
+    if len(classes) != 10:
+        raise ValueError(
+            f"Expected 10 CIFAR-10 classes, found {len(classes)}."
+        )
+
+    base_per_class = n_samples // len(classes)
+    remainder = n_samples % len(classes)
+
+    rng = np.random.default_rng(seed)
+    selected = []
+
+    for position, class_id in enumerate(classes):
+        class_indices = np.flatnonzero(labels == class_id)
+
+        take = base_per_class
+        if position < remainder:
+            take += 1
+
+        if take > len(class_indices):
+            raise ValueError(
+                f"Requested {take} samples from class {class_id}, "
+                f"but only {len(class_indices)} are available."
+            )
+
+        chosen = rng.choice(
+            class_indices,
+            size=take,
+            replace=False,
+        )
+
+        selected.extend(chosen.tolist())
+
+    selected = np.asarray(selected, dtype=int)
+    rng.shuffle(selected)
+
+    return selected
+
+
 def evaluate_cifar10c(
     model_path: Path,
     cifar10c_root: Path,
@@ -382,6 +438,8 @@ def evaluate_cifar10c(
     max_images_per_severity:
         None = full 10,000 images per severity.
         An integer can be used for a smoke test before the full evaluation.
+        Subsets are drawn class-balanced and deterministically, so smoke-test
+        accuracy is not distorted by class order in the source arrays.
     """
     output_dir = ensure_dir(output_dir)
     root = locate_cifar10c_root(cifar10c_root)
@@ -427,9 +485,21 @@ def evaluate_cifar10c(
                 severity_labels = labels
 
             if max_images_per_severity is not None:
-                n = min(int(max_images_per_severity), 10_000)
-                severity_images = severity_images[:n]
-                severity_labels = severity_labels[:n]
+                n = min(
+                    int(max_images_per_severity),
+                    len(severity_images),
+                )
+
+                sample_indices = _balanced_sample_indices(
+                    severity_labels,
+                    n_samples=n,
+                    seed=2026 + severity,
+                )
+
+                severity_images = severity_images[sample_indices]
+                severity_labels = np.asarray(
+                    severity_labels
+                )[sample_indices]
 
             predicted = _predict_classes(model, severity_images, batch_size)
             accuracy = accuracy_score(np.asarray(severity_labels), predicted)
@@ -488,6 +558,12 @@ def evaluate_cifar10c(
         "evaluated_conditions": int(len(result)),
         "full_evaluation": max_images_per_severity is None,
         "max_images_per_severity": max_images_per_severity,
+        "sampling_method": (
+            "full_dataset"
+            if max_images_per_severity is None
+            else "class_balanced_stratified"
+        ),
+        "total_evaluated_images": int(result["n_images"].sum()),
     }
     (output_dir / "cifar10c_summary.json").write_text(
         json.dumps(overall, indent=2), encoding="utf-8"

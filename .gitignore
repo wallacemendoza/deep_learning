@@ -16,3 +16,5 @@ data/task3_extracted/
 keras_tuner/
 reports/task3/resnet50_random_search/
 *.tfevents.*
+data/raw/
+data/task4_cifar10c/
