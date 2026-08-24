@@ -1,0 +1,14 @@
+{
+  "clean_accuracy": 0.9256,
+  "mean_corruption_accuracy": 0.7348,
+  "mean_accuracy_drop_from_clean": 0.19079999999999997,
+  "best_corruption": "brightness",
+  "best_corruption_mean_accuracy": 0.9259999999999999,
+  "worst_corruption": "impulse_noise",
+  "worst_corruption_mean_accuracy": 0.488,
+  "evaluated_conditions": 75,
+  "full_evaluation": false,
+  "max_images_per_severity": 100,
+  "sampling_method": "class_balanced_stratified",
+  "total_evaluated_images": 7500
+}
