@@ -375,8 +375,9 @@ def evaluate_cifar10c(
     Evaluate the Task 3 final model on CIFAR-10-C.
 
     The standard CIFAR-10-C layout stores five severity blocks of 10,000
-    images in each corruption .npy file. labels.npy contains the 10,000
-    labels repeated conceptually for each severity block.
+    images in each corruption .npy file. Depending on the archive version,
+    labels.npy may contain either 10,000 labels reused for each severity block
+    or 50,000 labels aligned directly with all five severity blocks.
 
     max_images_per_severity:
         None = full 10,000 images per severity.
@@ -385,8 +386,13 @@ def evaluate_cifar10c(
     output_dir = ensure_dir(output_dir)
     root = locate_cifar10c_root(cifar10c_root)
     labels = np.load(root / "labels.npy", mmap_mode="r")
-    if len(labels) != 10_000:
-        raise ValueError(f"Expected 10,000 CIFAR-10-C labels, found {len(labels)}.")
+
+    if len(labels) not in (10_000, 50_000):
+        raise ValueError(
+            f"Expected either 10,000 or 50,000 CIFAR-10-C labels, found {len(labels)}."
+        )
+
+    print("CIFAR-10-C labels:", len(labels))
 
     import tensorflow as tf
     model = tf.keras.models.load_model(model_path, compile=False)
@@ -414,12 +420,16 @@ def evaluate_cifar10c(
             start = (severity - 1) * 10_000
             stop = severity * 10_000
             severity_images = images[start:stop]
-            severity_labels = labels
+
+            if len(labels) == 50_000:
+                severity_labels = labels[start:stop]
+            else:
+                severity_labels = labels
 
             if max_images_per_severity is not None:
                 n = min(int(max_images_per_severity), 10_000)
                 severity_images = severity_images[:n]
-                severity_labels = labels[:n]
+                severity_labels = severity_labels[:n]
 
             predicted = _predict_classes(model, severity_images, batch_size)
             accuracy = accuracy_score(np.asarray(severity_labels), predicted)
